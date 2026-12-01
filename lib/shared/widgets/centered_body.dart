@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:smart_home/shared/theme/app_theme.dart';
 
-// Центрує вміст, обмежує ширину (для планшетів) і дозволяє прокрутку
 class CenteredBody extends StatelessWidget {
   final Widget child;
   final double maxWidth;

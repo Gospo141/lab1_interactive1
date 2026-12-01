@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:smart_home/shared/theme/app_theme.dart';
 
-// Велика картка з показником датчика (температура тощо)
 class SensorCard extends StatelessWidget {
   final String title;
   final String value;

@@ -1,6 +1,5 @@
 import 'package:smart_home/domain/models/device.dart';
 
-// Абстракція для CRUD пристроїв (локальна БД або REST API)
 abstract class DeviceRepository {
   Future<List<Device>> getAll();
 

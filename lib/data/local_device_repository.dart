@@ -5,7 +5,6 @@ import 'package:smart_home/data/device_mapper.dart';
 import 'package:smart_home/domain/models/device.dart';
 import 'package:smart_home/domain/repositories/device_repository.dart';
 
-// Локальна реалізація CRUD (SharedPreferences, JSON-рядок)
 class LocalDeviceRepository implements DeviceRepository {
   static const String _key = 'devices';
 
