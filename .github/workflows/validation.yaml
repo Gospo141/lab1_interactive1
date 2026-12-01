@@ -2,7 +2,7 @@ name: Flutter validation
 
 on:
   pull_request:
-    branches: [main, feature/lab-1-clean, feature/lab-2-ui]
+    branches: [main, feature/lab-1-clean, feature/lab-2-ui, feature/lab-3-logic]
     types: [opened, synchronize, reopened, edited]
 
 permissions:

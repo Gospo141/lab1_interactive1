@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:smart_home/domain/repositories/auth_repository.dart';
 import 'package:smart_home/features/auth/login_screen.dart';
 import 'package:smart_home/features/auth/registration_screen.dart';
 import 'package:smart_home/features/home/main_screen.dart';
@@ -9,11 +10,17 @@ import 'package:smart_home/shared/theme/app_theme.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await setupDependencies();
-  runApp(const MyApp());
+
+  // Автологін: якщо в сховищі є сесія, одразу відкриваємо головний екран
+  // (інтернет для цього не потрібен - працює і офлайн)
+  final user = await sl<AuthRepository>().currentUser();
+  runApp(MyApp(initialRoute: user == null ? '/login' : '/main'));
 }
 
 class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+  final String initialRoute;
+
+  const MyApp({super.key, required this.initialRoute});
 
   @override
   Widget build(BuildContext context) {
@@ -21,7 +28,7 @@ class MyApp extends StatelessWidget {
       title: 'Smart Home IoT',
       debugShowCheckedModeBanner: false,
       theme: buildAppTheme(),
-      initialRoute: '/login',
+      initialRoute: initialRoute,
       routes: {
         '/login': (_) => const LoginScreen(),
         '/register': (_) => const RegistrationScreen(),
