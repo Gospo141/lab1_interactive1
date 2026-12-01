@@ -6,7 +6,6 @@ import 'package:smart_home/services/mqtt_service.dart';
 import 'package:smart_home/services/network_service.dart';
 import 'package:smart_home/shared/widgets/sensor_card.dart';
 
-// Картка з температурою, яка оновлюється даними з MQTT
 class SensorTile extends StatefulWidget {
   const SensorTile({super.key});
 
@@ -33,7 +32,6 @@ class _SensorTileState extends State<SensorTile> {
         });
       }
     });
-    // Коли інтернет повертається - пробуємо підключитись знову
     _networkSub = _network.onChange.listen((online) {
       if (online) _connect();
     });

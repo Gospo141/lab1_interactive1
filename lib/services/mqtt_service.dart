@@ -6,14 +6,12 @@ import 'package:mqtt_client/mqtt_server_client.dart';
 import 'package:smart_home/config.dart';
 import 'package:smart_home/domain/app_exception.dart';
 
-// Сервіс роботи з MQTT: підключення, підписка, декодування повідомлень
 class MqttService {
   MqttServerClient? _client;
   StreamSubscription<List<MqttReceivedMessage<MqttMessage>>>? _subscription;
   final StreamController<String> _controller =
       StreamController<String>.broadcast();
 
-  // Потік вже декодованих значень (наприклад, "23.5")
   Stream<String> get messages => _controller.stream;
 
   Future<void> connect() async {
@@ -56,7 +54,6 @@ class MqttService {
     _controller.add(_decode(raw));
   }
 
-  // Підтримує і просте число "23.5", і JSON {"temperature": 23.5}
   String _decode(String raw) {
     try {
       final data = jsonDecode(raw);

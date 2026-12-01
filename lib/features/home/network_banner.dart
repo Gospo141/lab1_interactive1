@@ -5,7 +5,6 @@ import 'package:smart_home/injection.dart';
 import 'package:smart_home/services/network_service.dart';
 import 'package:smart_home/shared/widgets/offline_bar.dart';
 
-// Слухає стан мережі та показує червону плашку, коли інтернету немає
 class NetworkBanner extends StatefulWidget {
   const NetworkBanner({super.key});
 
@@ -31,7 +30,7 @@ class _NetworkBannerState extends State<NetworkBanner> {
 
   @override
   void dispose() {
-    _subscription?.cancel(); // важливо: інакше буде витік памʼяті
+    _subscription?.cancel();
     super.dispose();
   }
 

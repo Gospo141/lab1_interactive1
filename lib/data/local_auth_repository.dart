@@ -6,7 +6,6 @@ import 'package:smart_home/domain/models/user_profile.dart';
 import 'package:smart_home/domain/repositories/auth_repository.dart';
 import 'package:smart_home/domain/validators.dart';
 
-// Зберігає користувачів та сесію в SharedPreferences
 class LocalAuthRepository implements AuthRepository {
   static const String _usersKey = 'users';
   static const String _sessionKey = 'session';

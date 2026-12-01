@@ -1,4 +1,3 @@
-// Наша власна помилка з повідомленням, зрозумілим користувачу
 class AppException implements Exception {
   final String message;
 

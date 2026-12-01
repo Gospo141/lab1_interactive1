@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 
-// Діалог підтвердження. Повертає true, якщо користувач натиснув "Так"
 Future<bool> showConfirmDialog(
   BuildContext context, {
   required String title,

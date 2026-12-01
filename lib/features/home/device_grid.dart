@@ -2,7 +2,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:smart_home/domain/models/device.dart';
 import 'package:smart_home/shared/widgets/device_card.dart';
 
-// Адаптивна сітка карток: 2 колонки на телефоні, 3-4 на планшеті
 class DeviceGrid extends StatelessWidget {
   final List<Device> devices;
   final void Function(Device, bool)? onToggle;

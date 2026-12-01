@@ -15,9 +15,9 @@ PORT = 1883
 TOPIC = "iot_lab_flutter/home/temperature"
 
 try:
-    client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2)  # paho-mqtt 2.x
+    client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2)
 except AttributeError:
-    client = mqtt.Client()  # paho-mqtt 1.x
+    client = mqtt.Client()
 
 client.connect(BROKER, PORT, 60)
 client.loop_start()

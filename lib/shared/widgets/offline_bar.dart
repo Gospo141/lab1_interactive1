@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:smart_home/shared/theme/app_theme.dart';
 
-// Червона плашка про відсутність інтернету
 class OfflineBar extends StatelessWidget {
   const OfflineBar({super.key});
 

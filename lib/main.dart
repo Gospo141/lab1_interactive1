@@ -11,8 +11,6 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await setupDependencies();
 
-  // Автологін: якщо в сховищі є сесія, одразу відкриваємо головний екран
-  // (інтернет для цього не потрібен - працює і офлайн)
   final user = await sl<AuthRepository>().currentUser();
   runApp(MyApp(initialRoute: user == null ? '/login' : '/main'));
 }

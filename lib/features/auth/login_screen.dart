@@ -31,7 +31,6 @@ class _LoginScreenState extends State<LoginScreen> {
 
   Future<void> _login() async {
     if (!_formKey.currentState!.validate()) return;
-    // Без інтернету вхід заблоковано
     if (!await sl<NetworkService>().isOnline()) {
       if (mounted) showSnack(context, 'Немає інтернету. Вхід неможливий');
       return;
