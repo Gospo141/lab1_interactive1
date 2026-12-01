@@ -3,7 +3,6 @@ import 'package:smart_home/shared/widgets/centered_body.dart';
 import 'package:smart_home/shared/widgets/custom_button.dart';
 import 'package:smart_home/shared/widgets/info_row.dart';
 
-// Візуальна частина профілю (дані передаються через конструктор)
 class ProfileView extends StatelessWidget {
   final String name;
   final String email;

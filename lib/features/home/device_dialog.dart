@@ -3,7 +3,6 @@ import 'package:smart_home/domain/models/device.dart';
 import 'package:smart_home/domain/validators.dart';
 import 'package:smart_home/shared/widgets/custom_text_field.dart';
 
-// Показує діалог створення (initial == null) або редагування пристрою
 Future<Device?> showDeviceDialog(BuildContext context, {Device? initial}) {
   return showDialog<Device>(
     context: context,

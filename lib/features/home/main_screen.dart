@@ -26,7 +26,6 @@ class _MainScreenState extends State<MainScreen> {
     _load();
   }
 
-  // READ
   Future<void> _load() async {
     final list = await _repo.getAll();
     if (!mounted) return;
@@ -36,7 +35,6 @@ class _MainScreenState extends State<MainScreen> {
     });
   }
 
-  // CREATE
   Future<void> _add() async {
     final device = await showDeviceDialog(context);
     if (device == null) return;
@@ -44,7 +42,6 @@ class _MainScreenState extends State<MainScreen> {
     await _load();
   }
 
-  // UPDATE (назва / кімната)
   Future<void> _edit(Device device) async {
     final updated = await showDeviceDialog(context, initial: device);
     if (updated == null) return;
@@ -52,13 +49,11 @@ class _MainScreenState extends State<MainScreen> {
     await _load();
   }
 
-  // UPDATE (перемикач)
   Future<void> _toggle(Device device, bool value) async {
     await _repo.update(device.copyWith(isOn: value));
     await _load();
   }
 
-  // DELETE
   Future<void> _delete(Device device) async {
     await _repo.delete(device.id);
     await _load();

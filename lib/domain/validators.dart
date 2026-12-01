@@ -1,4 +1,3 @@
-// Бізнес-правила перевірки даних. null означає "все гаразд"
 class Validators {
   static String? name(String? value) {
     if (value == null || value.trim().isEmpty) return 'Введіть імʼя';

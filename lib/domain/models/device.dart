@@ -1,4 +1,3 @@
-// Модель IoT-пристрою. Усі поля final - обʼєкт незмінний
 class Device {
   final String id;
   final String name;
@@ -12,7 +11,6 @@ class Device {
     this.isOn = false,
   });
 
-  // Створює копію з іншими значеннями (замість зміни обʼєкта)
   Device copyWith({String? name, String? room, bool? isOn}) {
     return Device(
       id: id,
