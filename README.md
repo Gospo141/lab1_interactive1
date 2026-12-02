@@ -3,25 +3,33 @@
 Лабораторні роботи з дисципліни «Розроблення мобільних додатків».
 Студент: Рудик Андрій, КБ-410.
 
-## Лабораторна робота №3
+## Лабораторна робота №4
 
-Додано валідацію реєстрації та входу й локальний CRUD пристроїв. SharedPreferences зберігає профілі й пристрої в JSON. Інтерфейси репозиторіїв лежать у domain, реалізації — в data, а GetIt надає їх екранам із features.
+Додано збереження сесії, підтвердження виходу й банер відсутності мережі. MqttService отримує температуру через broker.hivemq.com:1883 з топіка iot_lab_flutter/home/temperature. Python-симулятор надсилає дані кожні дві секунди. Список пристроїв зберігається локально.
 
-[Методичні вказівки](https://github.com/Berezhnyj/mobile-app-development-labs/tree/lab-03).
+[Методичні вказівки](https://github.com/Berezhnyj/mobile-app-development-labs/tree/lab-04).
 
 ## Скриншоти зі звіту
 
-- [Помилки валідації](screenshots/lab-03/validation.png)
-- [Успішна реєстрація](screenshots/lab-03/registered.png)
-- [Успішний вхід](screenshots/lab-03/signed-in.png)
-- [Створення пристрою](screenshots/lab-03/add-device.png)
-- [Редагування](screenshots/lab-03/edit-device.png)
-- [Видалення](screenshots/lab-03/delete-device.png)
-- [Дані після перезапуску](screenshots/lab-03/after-restart.png)
+- [Вивід MQTT-симулятора](screenshots/lab-04/mqtt-publisher.png)
+- [Температура MQTT](screenshots/lab-04/mqtt-temperature.png)
+- [Відновлення сесії](screenshots/lab-04/session-after-restart.png)
+- [Підтвердження виходу](screenshots/lab-04/logout.png)
+- [Банер відсутності мережі](screenshots/lab-04/offline.png)
+- [Відновлення мережі](screenshots/lab-04/network-restored.png)
+
+Знімки зроблено зі спільної збірки лабораторних 4–5. Вони показують MQTT, сесію та мережеві стани.
 
 ## Запуск
 
 ```sh
 flutter pub get
 flutter run
+```
+
+Запустіть симулятор температури в окремому терміналі.
+
+```sh
+python -m pip install paho-mqtt
+python tools/mqtt_simulator.py
 ```

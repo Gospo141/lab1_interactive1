@@ -3,9 +3,10 @@ import 'package:smart_home/domain/models/device.dart';
 import 'package:smart_home/domain/repositories/device_repository.dart';
 import 'package:smart_home/features/home/device_dialog.dart';
 import 'package:smart_home/features/home/device_grid.dart';
+import 'package:smart_home/features/home/network_banner.dart';
+import 'package:smart_home/features/home/sensor_tile.dart';
 import 'package:smart_home/injection.dart';
 import 'package:smart_home/shared/theme/app_theme.dart';
-import 'package:smart_home/shared/widgets/sensor_card.dart';
 import 'package:smart_home/shared/widgets/snack.dart';
 
 class MainScreen extends StatefulWidget {
@@ -76,20 +77,23 @@ class _MainScreenState extends State<MainScreen> {
         onPressed: _add,
         child: const Icon(Icons.add),
       ),
-      body: Padding(
-        padding: const EdgeInsets.all(AppSizes.padding),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            const SensorCard(
-              title: 'Температура вдома',
-              value: '22.5 °C',
-              icon: Icons.thermostat,
+      body: Column(
+        children: [
+          const NetworkBanner(),
+          Expanded(
+            child: Padding(
+              padding: const EdgeInsets.all(AppSizes.padding),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  const SensorTile(),
+                  const SizedBox(height: AppSizes.padding),
+                  Expanded(child: _buildBody()),
+                ],
+              ),
             ),
-            const SizedBox(height: AppSizes.padding),
-            Expanded(child: _buildBody()),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }

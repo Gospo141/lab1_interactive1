@@ -3,6 +3,7 @@ import 'package:smart_home/domain/app_exception.dart';
 import 'package:smart_home/domain/repositories/auth_repository.dart';
 import 'package:smart_home/domain/validators.dart';
 import 'package:smart_home/injection.dart';
+import 'package:smart_home/services/network_service.dart';
 import 'package:smart_home/shared/widgets/auth_layout.dart';
 import 'package:smart_home/shared/widgets/custom_button.dart';
 import 'package:smart_home/shared/widgets/custom_text_field.dart';
@@ -30,6 +31,10 @@ class _LoginScreenState extends State<LoginScreen> {
 
   Future<void> _login() async {
     if (!_formKey.currentState!.validate()) return;
+    if (!await sl<NetworkService>().isOnline()) {
+      if (mounted) showSnack(context, 'Немає інтернету. Вхід неможливий');
+      return;
+    }
     setState(() => _loading = true);
     try {
       await sl<AuthRepository>().login(_email.text, _password.text);
