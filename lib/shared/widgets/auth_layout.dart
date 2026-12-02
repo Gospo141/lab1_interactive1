@@ -2,7 +2,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:smart_home/shared/theme/app_theme.dart';
 import 'package:smart_home/shared/widgets/centered_body.dart';
 
-// Спільний каркас для екранів логіну та реєстрації
 class AuthLayout extends StatelessWidget {
   final String title;
   final List<Widget> children;

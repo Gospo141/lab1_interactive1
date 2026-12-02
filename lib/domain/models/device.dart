@@ -1,4 +1,3 @@
-// Модель IoT-пристрою. Усі поля final - обʼєкт незмінний
 class Device {
   final String id;
   final String name;
@@ -11,4 +10,13 @@ class Device {
     required this.room,
     this.isOn = false,
   });
+
+  Device copyWith({String? name, String? room, bool? isOn}) {
+    return Device(
+      id: id,
+      name: name ?? this.name,
+      room: room ?? this.room,
+      isOn: isOn ?? this.isOn,
+    );
+  }
 }
