@@ -3,20 +3,11 @@
 Лабораторні роботи з дисципліни «Розроблення мобільних додатків».
 Студент: Рудик Андрій, КБ-410.
 
-## Лабораторна робота №5
+## Лабораторна робота №6
 
-Додано REST CRUD ресурсу devices у MockAPI через пакет http. FutureBuilder показує завантаження, результат або помилку з кнопкою повтору. CachedDeviceRepository зберігає останній успішний список у SharedPreferences й читає кеш при помилці мережевого запиту. MockAPI надає простий REST-ресурс без інтеграції Firebase.
+Стан авторизації, пристроїв, мережі й датчика перенесено до Cubit. GetIt реєструє репозиторії та сервіси в точці входу. Натискання перемикача на картці викликає DevicesCubit, який оновлює пристрій через DeviceRepository. BlocBuilder оновлює список.
 
-[Методичні вказівки](https://github.com/Berezhnyj/mobile-app-development-labs/tree/lab-05).
-
-## Скриншоти зі звіту
-
-- [Схема MockAPI](screenshots/lab-05/mockapi-schema.png)
-- [Завантаження](screenshots/lab-05/loading.png)
-- [Додавання пристрою](screenshots/lab-05/create-device.png)
-- [Оновлений список](screenshots/lab-05/updated-list.png)
-- [Помилка з кнопкою повтору](screenshots/lab-05/retry.png)
-- [Список з кешу без мережі](screenshots/lab-05/offline-cache.png)
+[Методичні вказівки](https://github.com/Berezhnyj/mobile-app-development-labs/tree/lab-06).
 
 ## Запуск
 

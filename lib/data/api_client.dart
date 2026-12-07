@@ -1,6 +1,5 @@
 import 'dart:async';
 import 'dart:convert';
-import 'dart:developer';
 
 import 'package:http/http.dart' as http;
 import 'package:smart_home/domain/app_exception.dart';
@@ -38,8 +37,7 @@ class ApiClient {
       throw const AppException('Сервер не відповідає. Спробуйте пізніше');
     } on FormatException {
       throw const AppException('Сервер повернув некоректні дані');
-    } catch (e) {
-      log('REST request failed', error: e);
+    } catch (_) {
       throw const AppException('Немає зʼєднання з сервером');
     }
   }

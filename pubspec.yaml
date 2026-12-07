@@ -1,5 +1,5 @@
 name: smart_home
-description: Лабораторні 4-5 - сесія, MQTT, мережа, REST і кеш
+description: Лабораторна 6 - рефакторинг на Cubit (flutter_bloc)
 publish_to: 'none'
 version: 1.0.0+1
 
@@ -10,6 +10,7 @@ dependencies:
   flutter:
     sdk: flutter
   material_ui: ^1.1.0
+  flutter_bloc: ^8.1.6
   shared_preferences: ^2.2.3
   get_it: ^7.7.0
   http: ^1.2.2

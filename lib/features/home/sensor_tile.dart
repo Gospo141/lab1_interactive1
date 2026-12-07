@@ -1,67 +1,24 @@
-import 'dart:async';
-
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:smart_home/injection.dart';
-import 'package:smart_home/services/mqtt_service.dart';
-import 'package:smart_home/services/network_service.dart';
+import 'package:smart_home/blocs/sensor/sensor_cubit.dart';
 import 'package:smart_home/shared/widgets/sensor_card.dart';
 
-class SensorTile extends StatefulWidget {
+class SensorTile extends StatelessWidget {
   const SensorTile({super.key});
 
   @override
-  State<SensorTile> createState() => _SensorTileState();
-}
-
-class _SensorTileState extends State<SensorTile> {
-  final MqttService _mqtt = sl<MqttService>();
-  final NetworkService _network = sl<NetworkService>();
-  StreamSubscription<String>? _mqttSub;
-  StreamSubscription<bool>? _networkSub;
-  String? _value;
-  bool _connected = false;
-
-  @override
-  void initState() {
-    super.initState();
-    _mqttSub = _mqtt.messages.listen((value) {
-      if (mounted) {
-        setState(() {
-          _value = value;
-          _connected = true;
-        });
-      }
-    });
-    _networkSub = _network.onChange.listen((online) {
-      if (online) _connect();
-    });
-    _connect();
-  }
-
-  Future<void> _connect() async {
-    try {
-      await _mqtt.connect();
-    } catch (_) {
-      if (mounted) setState(() => _connected = false);
-    }
-  }
-
-  @override
-  void dispose() {
-    _mqttSub?.cancel();
-    _networkSub?.cancel();
-    super.dispose();
-  }
-
-  @override
   Widget build(BuildContext context) {
-    return SensorCard(
-      title: 'Температура (MQTT)',
-      value: _value == null ? '--' : '$_value °C',
-      icon: Icons.thermostat,
-      subtitle: _connected
-          ? 'Підключено до брокера'
-          : 'Очікування даних / немає зʼєднання',
+    return BlocBuilder<SensorCubit, SensorState>(
+      builder: (context, state) {
+        return SensorCard(
+          title: 'Температура (MQTT)',
+          value: state.value == null ? '--' : '${state.value} °C',
+          icon: Icons.thermostat,
+          subtitle: state.connected
+              ? 'Підключено до брокера'
+              : 'Очікування даних / немає зʼєднання',
+        );
+      },
     );
   }
 }
