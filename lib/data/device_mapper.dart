@@ -9,9 +9,9 @@ Device deviceFromJson(Map<String, dynamic> json) {
   );
 }
 
-Map<String, dynamic> deviceToJson(Device device) {
+Map<String, dynamic> deviceToJson(Device device, {bool withId = true}) {
   return {
-    'id': device.id,
+    if (withId) 'id': device.id,
     'name': device.name,
     'room': device.room,
     'isOn': device.isOn,

@@ -20,7 +20,7 @@ class LocalDeviceRepository implements DeviceRepository {
     return list.map((e) => deviceFromJson(e as Map<String, dynamic>)).toList();
   }
 
-  Future<void> _saveAll(List<Device> devices) async {
+  Future<void> saveAll(List<Device> devices) async {
     final data = devices.map(deviceToJson).toList();
     await _prefs.setString(_key, jsonEncode(data));
   }
@@ -32,20 +32,20 @@ class LocalDeviceRepository implements DeviceRepository {
     list.add(
       Device(id: id, name: device.name, room: device.room, isOn: device.isOn),
     );
-    await _saveAll(list);
+    await saveAll(list);
   }
 
   @override
   Future<void> update(Device device) async {
     final list = await getAll();
     final updated = list.map((d) => d.id == device.id ? device : d).toList();
-    await _saveAll(updated);
+    await saveAll(updated);
   }
 
   @override
   Future<void> delete(String id) async {
     final list = await getAll();
     list.removeWhere((d) => d.id == id);
-    await _saveAll(list);
+    await saveAll(list);
   }
 }

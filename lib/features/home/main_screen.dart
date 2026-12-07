@@ -1,8 +1,10 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:smart_home/domain/app_exception.dart';
 import 'package:smart_home/domain/models/device.dart';
 import 'package:smart_home/domain/repositories/device_repository.dart';
 import 'package:smart_home/features/home/device_dialog.dart';
 import 'package:smart_home/features/home/device_grid.dart';
+import 'package:smart_home/features/home/error_view.dart';
 import 'package:smart_home/features/home/network_banner.dart';
 import 'package:smart_home/features/home/sensor_tile.dart';
 import 'package:smart_home/injection.dart';
@@ -18,47 +20,32 @@ class MainScreen extends StatefulWidget {
 
 class _MainScreenState extends State<MainScreen> {
   final DeviceRepository _repo = sl<DeviceRepository>();
-  List<Device> _devices = [];
-  bool _loading = true;
+  late Future<List<Device>> _future = _repo.getAll();
 
-  @override
-  void initState() {
-    super.initState();
-    _load();
-  }
-
-  Future<void> _load() async {
-    final list = await _repo.getAll();
+  void _reload() {
     if (!mounted) return;
     setState(() {
-      _devices = list;
-      _loading = false;
+      _future = _repo.getAll();
     });
+  }
+
+  Future<void> _run(Future<void> Function() action) async {
+    try {
+      await action();
+    } on AppException catch (e) {
+      if (mounted) showSnack(context, e.message);
+    }
+    _reload();
   }
 
   Future<void> _add() async {
     final device = await showDeviceDialog(context);
-    if (device == null) return;
-    await _repo.add(device);
-    await _load();
+    if (device != null) await _run(() => _repo.add(device));
   }
 
   Future<void> _edit(Device device) async {
     final updated = await showDeviceDialog(context, initial: device);
-    if (updated == null) return;
-    await _repo.update(updated);
-    await _load();
-  }
-
-  Future<void> _toggle(Device device, bool value) async {
-    await _repo.update(device.copyWith(isOn: value));
-    await _load();
-  }
-
-  Future<void> _delete(Device device) async {
-    await _repo.delete(device.id);
-    await _load();
-    if (mounted) showSnack(context, 'Пристрій видалено', isError: false);
+    if (updated != null) await _run(() => _repo.update(updated));
   }
 
   @override
@@ -88,7 +75,7 @@ class _MainScreenState extends State<MainScreen> {
                 children: [
                   const SensorTile(),
                   const SizedBox(height: AppSizes.padding),
-                  Expanded(child: _buildBody()),
+                  Expanded(child: _buildDevices()),
                 ],
               ),
             ),
@@ -98,16 +85,32 @@ class _MainScreenState extends State<MainScreen> {
     );
   }
 
-  Widget _buildBody() {
-    if (_loading) return const Center(child: CircularProgressIndicator());
-    if (_devices.isEmpty) {
-      return const Center(child: Text('Пристроїв ще немає. Натисніть +'));
-    }
-    return DeviceGrid(
-      devices: _devices,
-      onToggle: _toggle,
-      onEdit: _edit,
-      onDelete: _delete,
+  Widget _buildDevices() {
+    return FutureBuilder<List<Device>>(
+      future: _future,
+      builder: (context, snapshot) {
+        if (snapshot.connectionState != ConnectionState.done) {
+          return const Center(child: CircularProgressIndicator());
+        }
+        if (snapshot.hasError) {
+          final error = snapshot.error;
+          final text = error is AppException
+              ? error.message
+              : 'Невідома помилка';
+          return ErrorView(message: text, onRetry: _reload);
+        }
+        final devices = snapshot.data ?? [];
+        if (devices.isEmpty) {
+          return const Center(child: Text('Пристроїв ще немає. Натисніть +'));
+        }
+        return DeviceGrid(
+          devices: devices,
+          onToggle: (d, value) =>
+              _run(() => _repo.update(d.copyWith(isOn: value))),
+          onEdit: _edit,
+          onDelete: (d) => _run(() => _repo.delete(d.id)),
+        );
+      },
     );
   }
 }

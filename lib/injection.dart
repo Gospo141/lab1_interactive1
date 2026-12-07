@@ -1,7 +1,12 @@
 import 'package:get_it/get_it.dart';
+import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:smart_home/config.dart';
+import 'package:smart_home/data/api_client.dart';
+import 'package:smart_home/data/cached_device_repository.dart';
 import 'package:smart_home/data/local_auth_repository.dart';
 import 'package:smart_home/data/local_device_repository.dart';
+import 'package:smart_home/data/remote_device_repository.dart';
 import 'package:smart_home/domain/repositories/auth_repository.dart';
 import 'package:smart_home/domain/repositories/device_repository.dart';
 import 'package:smart_home/services/mqtt_service.dart';
@@ -11,8 +16,16 @@ final GetIt sl = GetIt.instance;
 
 Future<void> setupDependencies() async {
   final prefs = await SharedPreferences.getInstance();
+  final local = LocalDeviceRepository(prefs);
+  final remote = RemoteDeviceRepository(
+    ApiClient(AppConfig.apiBaseUrl, http.Client()),
+  );
+
   sl.registerSingleton<AuthRepository>(LocalAuthRepository(prefs));
-  sl.registerSingleton<DeviceRepository>(LocalDeviceRepository(prefs));
+
+  sl.registerSingleton<DeviceRepository>(
+    CachedDeviceRepository(remote: remote, local: local),
+  );
 
   sl.registerSingleton<NetworkService>(NetworkService());
   sl.registerSingleton<MqttService>(MqttService());
