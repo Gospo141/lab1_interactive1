@@ -1,6 +1,11 @@
 import 'package:get_it/get_it.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:smart_home/blocs/auth/auth_cubit.dart';
+import 'package:smart_home/blocs/auth/register_cubit.dart';
+import 'package:smart_home/blocs/devices/devices_cubit.dart';
+import 'package:smart_home/blocs/network/network_cubit.dart';
+import 'package:smart_home/blocs/sensor/sensor_cubit.dart';
 import 'package:smart_home/config.dart';
 import 'package:smart_home/data/api_client.dart';
 import 'package:smart_home/data/cached_device_repository.dart';
@@ -22,11 +27,15 @@ Future<void> setupDependencies() async {
   );
 
   sl.registerSingleton<AuthRepository>(LocalAuthRepository(prefs));
-
   sl.registerSingleton<DeviceRepository>(
     CachedDeviceRepository(remote: remote, local: local),
   );
-
   sl.registerSingleton<NetworkService>(NetworkService());
   sl.registerSingleton<MqttService>(MqttService());
+
+  sl.registerLazySingleton<AuthCubit>(() => AuthCubit(sl(), sl()));
+  sl.registerLazySingleton<DevicesCubit>(() => DevicesCubit(sl()));
+  sl.registerLazySingleton<SensorCubit>(() => SensorCubit(sl(), sl()));
+  sl.registerLazySingleton<NetworkCubit>(() => NetworkCubit(sl()));
+  sl.registerFactory<RegisterCubit>(() => RegisterCubit(sl()));
 }
