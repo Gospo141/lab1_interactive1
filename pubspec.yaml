@@ -1,6 +1,6 @@
 name: smart_home
-description: Лабораторні роботи з розроблення мобільних додатків.
-publish_to: none
+description: Лабораторні 4-5 - сесія, MQTT, мережа, REST і кеш
+publish_to: 'none'
 version: 1.0.0+1
 
 environment:
@@ -10,10 +10,11 @@ dependencies:
   flutter:
     sdk: flutter
   material_ui: ^1.1.0
-  get_it: ^7.7.0
   shared_preferences: ^2.2.3
-  connectivity_plus: ^6.0.3
+  get_it: ^7.7.0
+  http: ^1.2.2
   mqtt_client: ^10.2.0
+  connectivity_plus: ^6.0.3
 
 dev_dependencies:
   flutter_test:
