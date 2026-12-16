@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:smart_home/features/profile/secret_avatar.dart';
 import 'package:smart_home/shared/widgets/centered_body.dart';
 import 'package:smart_home/shared/widgets/custom_button.dart';
 import 'package:smart_home/shared/widgets/info_row.dart';
@@ -22,12 +23,7 @@ class ProfileView extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const Center(
-            child: CircleAvatar(
-              radius: 48,
-              child: Icon(Icons.person, size: 48),
-            ),
-          ),
+          const Center(child: SecretAvatar()),
           const SizedBox(height: 16),
           Text(
             name,
